@@ -256,3 +256,20 @@
 5. 可扩展实验：把 `svm_demo.py` 的 `kernel` 改成 `rbf` 或调 C，观察间隔边界变化并记录。
 
 **验收**：能独立写出 SVM 对偶问题，并解释为什么最终预测只依赖支持向量与核函数内积；能说明 C 增大时模型更偏向硬间隔还是软间隔。
+
+## 知识点 K13｜第8章 提升方法：AdaBoost 与前向分步加法模型
+
+**本节掌握**：Boosting 的基本思想；AdaBoost 的权重更新与系数公式；AdaBoost 是前向分步加法模型与指数损失；训练误差上界与间隔理论结论；提升树/Bagging 区别。
+
+**仓库材料**：
+- 文档：`docs/chapter08/ch08.md`（习题 8.1、8.2）
+- 代码：`codes/ch08/my_adaboost.py`（习题 8.1：自编程 AdaBoost）、`codes/ch08/adaboost_demo.py`（sklearn AdaBoostClassifier 对比）
+- Notebook：`notebook/part01/notes/ch08.ipynb`
+
+**学习步骤**：
+1. 读教材 AdaBoost 算法，手算习题 8.1 中每轮基分类器的误差率、分类器系数 $\alpha_m$ 和样本权重更新。
+2. 运行 `adaboost_demo.py` 与 `my_adaboost.py`，对比两者结果是否一致；检查 `my_adaboost.py` 中的弱学习器类型与权重归一化。
+3. 对照文档中习题 8.2 的推导，理解 AdaBoost 的指数损失与前向分步优化，以及为什么训练误差会指数级下降。
+4. 用自己的话对比 Bagging（并行、降方差）与 Boosting（串行、降偏差）的差异。
+
+**验收**：能写出 AdaBoost 分类器系数与样本权重更新公式，并解释被错误分类的样本为什么在下一轮权重变大。
