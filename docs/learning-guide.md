@@ -499,3 +499,20 @@
 5. 对比 notebook 中其他 CNN 实验与文档图片，思考 TextCNN 为什么能捕捉局部 n-gram 特征。
 
 **验收**：能给出输入 $H\times W$、卷积核 $k\times k$、步长 s、填充 p 下的输出尺寸和参数数量公式；能说清楚 CNN 相比全连接网络参数少在哪里。
+
+## 知识点 K27｜第25章 循环神经网络：BPTT、LSTM 与 GRU
+
+**本节掌握**：简单循环神经网络（Elman/Jordan）结构与公式；随时间反向传播（BPTT）及梯度消失/爆炸；LSTM 的门控结构与细胞状态；GRU；序列建模应用。
+
+**仓库材料**：
+- 文档：`docs/chapter25/ch25.md`（习题 25.1–25.6，含图 `docs/images/25-1.png`、`25-4.png`、`25-6.png`）
+- Notebook：`notebook/part03/notes/ch25.ipynb`
+- 代码：本章**没有** `codes/ch25/`，请直接以 notebook 中的实现和输出为准；如需框架实现可参考第 26 章 `codes/ch26/` 里的 PyTorch LSTM 用法。
+
+**学习步骤**：
+1. 读教材第 25 章，对照图 25.1 写出简单 RNN 的隐状态更新式与输出式，并比较 Jordan RNN 与 Elman RNN（习题 25.1）。
+2. 习题 25.2–25.4 重点推导 BPTT 与 LSTM 各门梯度；手写 LSTM 前向公式（遗忘门、输入门、候选状态、输出门、细胞状态更新）。
+3. 打开 `notebook/part03/notes/ch25.ipynb` 逐格运行，结合图 `25-4.png`、`25-6.png` 理解 LSTM 如何缓解梯度消失。
+4. 用一句话回答：为什么普通 RNN 难以捕捉长距离依赖，而 LSTM 的细胞状态“加法更新”有帮助。
+
+**验收**：能默写 LSTM 四个核心公式并说明每个门控制什么信息；能解释梯度爆炸为什么可用梯度裁剪缓解。
