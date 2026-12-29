@@ -117,3 +117,19 @@
 5. 每周用 `git log --oneline --reverse` 回顾一次，把仍讲不清的编号标出来，下一轮优先补。
 
 **验收**：你的分支上至少有 2 个“一个知识点一个 commit”的提交，且只看 commit 标题就能知道对应哪一章、做了什么。
+
+## 知识点 K05｜搞懂仓库的写作链路：Notebook → Markdown → VitePress
+
+**目标**：需要勘误或贡献时，知道改哪个文件、怎么验证，不会改错源头。
+
+**链路与对应文件**：
+
+1. **源头是 Notebook**：`notebook/partXX/**/chXX.ipynb` 保存推导、代码和运行输出；修改内容时优先改 ipynb 并重新执行，保证输出与代码一致。
+2. **发布物是 Markdown**：把 Notebook 导出为 Markdown，覆盖到 `docs/chapterXX/chXX.md` 对应章节；图片放在章节目录或 `docs/images/`，用相对路径引用（见 `docs/chapter23/ch23.md` 引用 `../images/23-1.png` 的写法）。
+3. **站点由 VitePress 生成**：`docs/.vitepress/config.mts` 定义三篇侧边栏；修改后本地运行 `npm run docs:dev` 检查公式（配置了 `markdown.math: true`）、图片和目录是否正常，再运行 `npm run docs:build` 确认构建通过。
+4. **合稿脚本**：`codes/summary/merge_docs.py` 遍历 `docs/`，按第 01–11 章、第 14–21 章、第 23–28 章合并为三份 summary，用于整书导出，不是日常编辑入口。
+5. **自动部署**：`.github/workflows/deploy.yml` 在 push 到 `main` 时用 Node 24 执行 `npm ci`、`npm run docs:build` 并部署 GitHub Pages。
+
+**贡献时的格式约定**（与 README 协作规范一致）：公式推导尽量用初学者能懂的数学概念；涉及定理证明可附参考链接；每道题保持“题目 → 解答思路 → 解答步骤”的文档结构。
+
+**验收**：能说出“修正第 7 章某道题的一个推导错误”需要改哪两类文件、用什么命令验证；本地 `npm run docs:build` 成功。
