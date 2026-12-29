@@ -534,3 +534,21 @@
 5. 因本章文档还在完善，建议每读完一题就在自己的笔记中补全推导或纠错，可按 K33 反馈。
 
 **验收**：能画出 Seq2Seq 数据流图并说清 Attention 的 Query/Key/Value 在机器翻译中对应什么；能解释 Transformer 相比 RNN 并行化的优势。
+
+## 知识点 K29｜第27章 预训练语言模型：ELMo、BERT 与自编码器
+
+**本节掌握**：预训练 + 微调范式的意义；词向量（Word2Vec 等思想）；ELMo 的双向 LSTM 动态词表示；Transformer 双向编码器与 BERT 掩码语言模型；GPT 自回归思路；自编码器/去噪自编码器。
+
+**仓库材料**：
+- 文档：`docs/chapter27/ch27.md`（习题 27.1–27.6，含图 `docs/images/27-*.png` 及 notebook 配图）
+- 代码：`codes/ch27/bi-lstm-text-classification.py`（习题 27.1：双向 LSTM 的 ELMo 预训练模型做文本分类）、`codes/ch27/auto_encoder.py`（习题 27.3：2 层卷积编码器 + 2 层卷积解码器的自编码器）
+- Notebook：`notebook/part03/notes/ch27.ipynb`（内容较多，约 248 KB，包含较多预训练模型实验）
+
+**学习步骤**：
+1. 读教材第 27 章，先区分三类模型目标：自编码（ELMo/Word2Vec 思想）、自回归（GPT）、掩码语言模型（BERT）。
+2. 做习题 27.1：对照文档理解 ELMo 如何融合多层双向 LSTM 表示，再阅读 `bi-lstm-text-classification.py`（依赖 `simple_elmo_pytorch`，会通过 `wget`/请求下载数据与权重，注意网络和磁盘）。
+3. 做习题 27.3：阅读 `auto_encoder.py`，画出编码器-瓶颈-解码器结构，理解重构损失与表示学习。
+4. 在 `ch27.ipynb` 中按顺序运行感兴趣的小节，重点关注预训练模型加载、微调流程与评估指标。
+5. 有余力用自己的话完成一张“ELMo / GPT / BERT 对比表”（架构、预训练任务、下游使用方式、优缺点）。
+
+**验收**：能解释“预训练为什么能迁移”、ELMo 的动态词向量相比静态词向量强在哪里、BERT 的 MLM 任务如何构造训练样本。
