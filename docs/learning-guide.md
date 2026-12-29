@@ -516,3 +516,21 @@
 4. 用一句话回答：为什么普通 RNN 难以捕捉长距离依赖，而 LSTM 的细胞状态“加法更新”有帮助。
 
 **验收**：能默写 LSTM 四个核心公式并说明每个门控制什么信息；能解释梯度爆炸为什么可用梯度裁剪缓解。
+
+## 知识点 K28｜第26章 序列到序列模型：Encoder-Decoder 与注意力
+
+**本节掌握**：Seq2Seq 的编码器-解码器框架；教师强制（teacher forcing）；注意力机制（Attention）如何解决定长向量瓶颈；基于 CNN 的 Seq2Seq；Transformer 的基本组成（自注意力、多头、位置编码）。
+
+**仓库材料**：
+- 文档：`docs/chapter26/ch26.md`（习题 26.1–26.5；README 标注该章 🚧 仍在完善，遇到不完整处属正常）
+- 代码：`codes/ch26/lstm_seq2seq.py`（习题 26.1：4 层 LSTM 的 Seq2Seq 编码器/解码器）、`codes/ch26/cnn_seq2seq.py`（习题 26.4：基于 CNN 的 Seq2Seq）
+- Notebook：`notebook/part03/notes/ch26.ipynb`，图见 `docs/images/26-1-S2S-LSTM.png`、`26-4-CNN.png`、`26-5-Attention.png`、`26-5-Transformer.png`
+
+**学习步骤**：
+1. 对照图 `26-1-S2S-LSTM.png` 读教材，理解编码器最后隐状态如何作为解码器初始状态，以及解码器逐步生成的过程。
+2. 阅读 `lstm_seq2seq.py` 的 `S2SEncoder`/解码器类：注意 `nn.Embedding`、`nn.LSTM` 的输入维度约定（`batch_first` 与否）和输出 `state` 的结构，尝试运行模型前向传播（可构造随机张量做 shape 检查）。
+3. 学习 Attention：对照图 `26-5-Attention.png` 写出注意力权重计算过程，理解它如何让解码器直接访问编码器各时刻输出。
+4. 阅读 `cnn_seq2seq.py` 并对照图 `26-4-CNN.png`；有余力继续阅读 Transformer 图与文档习题 26.5。
+5. 因本章文档还在完善，建议每读完一题就在自己的笔记中补全推导或纠错，可按 K33 反馈。
+
+**验收**：能画出 Seq2Seq 数据流图并说清 Attention 的 Query/Key/Value 在机器翻译中对应什么；能解释 Transformer 相比 RNN 并行化的优势。
