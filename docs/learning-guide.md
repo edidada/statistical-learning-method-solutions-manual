@@ -47,3 +47,32 @@
 3. `README.md` 的“项目结构”是人工维护的，可能与磁盘实际文件名有出入（例如第 5 章的 `decision_tree_demo.py`）。**以 `codes/chXX/` 实际文件和文件头 `@desc` 注释为准**。
 
 **验收**：合上仓库，画一张目录树，标出三套资料的位置和用途，并说出至少一处 README 与磁盘目录不一致的地方。
+
+## 知识点 K02｜搭建可复现的本地学习环境
+
+**目标**：独立完成环境安装，能运行 `codes/` 下大多数 NumPy/sklearn 脚本、打开 Notebook，并能本地预览文档站点。
+
+**步骤**（Windows PowerShell 写法，其他系统等价）：
+
+1. 准备基础环境：Python 3.12+、Node.js 18.20.4+（CI 实际使用 Node 24）、Git。
+2. 安装 `uv` 并配置镜像（可选）：
+   ```powershell
+   pip install uv
+   $env:UV_INDEX = "https://mirrors.aliyun.com/pypi/simple"
+   ```
+3. 在仓库根目录安装 Python 依赖：`uv sync --python 3.12 --all-extras`（依赖见 `pyproject.toml`：numpy、pandas、scikit-learn、matplotlib、notebook、graphviz、tqdm、simple-elmo-pytorch 等）。
+4. 需要跑深度学习的章节时再装 PyTorch（版本与 CUDA 按本机情况选，README 给出 CPU/CUDA 示例）：
+   ```powershell
+   uv pip install torch==2.7.1 torchvision==0.22.1 torchaudio torchviz --index https://download.pytorch.org/whl/cu118
+   ```
+5. 决策树可视化依赖系统级 Graphviz（不是只装 Python 包就行），按操作系统安装并把 `dot` 加入 PATH。
+6. 文档站点：`npm install` 后执行 `npm run docs:dev`，浏览器打开终端提示的本地地址；`npm run docs:preview` 可预览构建结果。
+7. 启动 Notebook：`uv run jupyter notebook`，从仓库根目录进入 `notebook/` 打开对应 `.ipynb`。
+
+**避坑提醒**：
+
+- 部分 `codes/` 脚本写了 `matplotlib.use('TkAgg')`，在无界面环境或某些 Jupyter 内核中会报错；临时调试可改为 `Agg`，不要提交这类无关改动。
+- 第 23 章脚本用 `fetch_openml` 下载 MNIST，第 27 章 ELMo 示例会用 `wget` 下载数据/权重，需要稳定网络。
+- 不要直接往 `main` 上提交自己的环境改动；先按 K04 建学习分支。
+
+**验收**：在干净终端里能分别执行 `python -c "import numpy, sklearn, matplotlib; print('ok')"`、`npm run docs:dev`、`jupyter notebook`，三者均正常启动。
