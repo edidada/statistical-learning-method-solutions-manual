@@ -202,3 +202,21 @@
 4. 用自己的话说明“朴素”二字的代价：特征相关时估计会偏到哪里去。
 
 **验收**：能从头手算一个含 2 个特征的朴素贝叶斯分类例子（含贝叶斯估计），并说出朴素贝叶斯适合高维稀疏文本分类的原因。
+
+## 知识点 K10｜第5章 决策树：信息增益、基尼指数与剪枝
+
+**本节掌握**：特征选择准则（信息增益 ID3、信息增益比 C4.5、基尼指数 CART）；ID3/C4.5/CART 生成算法；决策树剪枝（预剪枝/后剪枝、CART 代价复杂度剪枝）。
+
+**仓库材料**：
+- 文档：`docs/chapter05/ch05.md`（习题 5.1–5.4，含剪枝示意图 `docs/images/5-1-prune.png`、`5-2-prune-T4.png`）
+- 代码：`codes/ch05/my_decision_tree.py`（习题 5.1：自编程 C4.5）、`codes/ch05/decision_tree_demo.py`（sklearn 决策树对比）、`codes/ch05/my_least_squares_regression_tree.py`（习题 5.2：最小二乘回归树）
+- Notebook：`notebook/part01/notes/ch05.ipynb`
+
+**学习步骤**：
+1. 先手算信息熵、条件熵、信息增益与信息增益比，再对照习题 5.1 文档中每一步选出的划分特征。
+2. 运行 `decision_tree_demo.py` 与自编程 `my_decision_tree.py`，比较输出树结构；需先完成 K02 的 Graphviz 安装才能正常画树。
+3. 精读 `my_least_squares_regression_tree.py`：找到平方误差最小化的切分点遍历逻辑，理解回归树与分类树选择准则的差别。
+4. 对照习题 5.3、5.4 的剪枝解答，手算一次 CART 剪枝的损失函数下降，理解“为什么剪枝能提升泛化”。
+5. 小实验：改 `max_depth`/`min_samples_leaf` 观察 sklearn 树复杂度变化，并把观察写入笔记。
+
+**验收**：能脱稿写出信息增益、信息增益比、基尼指数公式；能解释 C4.5 为什么用增益比修正“取值多的特征占优”的问题。
